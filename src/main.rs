@@ -4,7 +4,8 @@ mod ui;
 mod world;
 
 fn main() {
-    player::test();
+    let p = player::Player::new("Tarnished");
+    println!("{} has {} HP and a {}", p.name, p.hp, p.weapon);
     world::test();
     combat::test();
     ui::test();
