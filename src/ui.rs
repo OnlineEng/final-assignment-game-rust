@@ -39,7 +39,7 @@ pub fn parse_command(text: &str) -> Command {
         (Some("look"), _) => Command::Look,
         (Some("rest"), _) => Command::Rest,
         (Some("help"), _) => Command::Help,
-        (Some("quid"), _) => Command::Quit,
+        (Some("quit"), _) => Command::Quit,
         _ => Command::Unknown(text.to_string()),
     }
 }
