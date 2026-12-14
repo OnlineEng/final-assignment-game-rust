@@ -78,6 +78,7 @@ fn main() {
                         // Each item does something different when taken
                         match item.as_str() {
                             "Estus Flask" => {
+                                player.max_flasks += 1;
                                 player.flasks += 1;
                                 println!("You found an Estus Flask. You now have {}.", player.flasks);
                             }
@@ -96,7 +97,16 @@ fn main() {
                     }
                 }
             }
-            Command::Rest => println!("Rest placeholder"),
+            Command::Rest => {
+                // Resting only works at the Site of Grace
+                if player.location == "Site of Grace" {
+                    player.hp = player.max_hp;
+                    player.flasks = player.max_flasks;
+                    println!("You rest at the Site of Grace. HP and Estus Flasks restored.")
+                } else {
+                    println!("You can only rest at a Site of Grace");
+                }
+            }
         }
     }
 }

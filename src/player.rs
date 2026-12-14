@@ -9,6 +9,7 @@ pub struct Player {
     pub weapon: String,
     pub attack: u32,
     pub flasks: u32,
+    pub max_flasks: u32,
     pub location: String,
     pub inventory: HashMap<String, u32>,
 }
@@ -24,6 +25,7 @@ impl Player {
             weapon: String::from("Large Club"),
             attack: 8,
             flasks: 2,
+            max_flasks: 2,
             location: String::from("Site of Grace"),
             inventory: HashMap::new(),
         }
