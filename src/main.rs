@@ -68,7 +68,34 @@ fn main() {
                     }
                 }
             }
-            Command::Take => println!("Take placeholder"),
+            Command::Take => {
+                // !NEW get_mut instead of get: I need to change the room (remove its item)
+                if let Some(room) = world.get_mut(&player.location) {
+                    if room.enemy.is_some() {
+                        println!("The enemy stops you taking anything.");
+                    } else if let Some(item) = room.item.clone() {
+                        room.item = None;
+                        // Each item does something different when taken
+                        match item.as_str() {
+                            "Estus Flask" => {
+                                player.flasks += 1;
+                                println!("You found an Estus Flask. You now have {}.", player.flasks);
+                            }
+                            "Extremely Large Club" => {
+                                player.equip("Extremely Large Club", 15);
+                                println!("You pick up an Extremely Large Club. Attack is now 15");
+                            }
+                            // Anything else (Stone Key) goes in inventory
+                            _ => {
+                                player.add_item(&item);
+                                println!("You take the {item}");
+                            }
+                        }
+                    } else {
+                        println!("There's nothing to take.");
+                    }
+                }
+            }
             Command::Rest => println!("Rest placeholder"),
         }
     }
