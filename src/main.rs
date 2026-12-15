@@ -35,7 +35,8 @@ fn main() {
             // Also catches empty input and "go" with no direction
             Command::Unknown(text) => println!("I don't understand '{text}'. Type 'help'."),
             Command::Go(direction) => {
-                // Find where this direction goes. Clone the name so `world` isn't still borrowed when the player's location changes.
+                // Find where this direction goes. Clone the name so `world` isn't still
+                // borrowed when the player's location changes.
                 let next = match world.get(&player.location) {
                     Some(room) => match room.exits.get(&direction) {
                         Some(name) => name.clone(),
@@ -59,12 +60,28 @@ fn main() {
 
                 player.location = next;
 
-                if let Some(room) = world.get(&player.location) {
+                if let Some(room) = world.get_mut(&player.location) {
+                    // get_mut: a fight changes the room (enemy is removed)
                     println!("You enter the {}.", room.name);
                     println!("{}", room.description);
-                    if let Some(enemy) = &room.enemy {
-                        // TODO: start the fight once combat.rs exists
-                        println!("{} blocks your path!", enemy.name);
+
+                    let mut felled = false;
+                    if let Some(enemy) = &mut room.enemy {
+                        if combat::fight(&mut player, enemy) {
+                            felled = true;
+                        } else {
+                            println!("YOU DIED");
+                            break;
+                        }
+                    }
+
+                    // Remove the enemy here, after `enemy` is no longer borrowed
+                    if felled {
+                        room.enemy = None;
+                        if room.name == "Boss Arena" {
+                            println!("GREAT ENEMY FELLED. You win!");
+                            break;
+                        }
                     }
                 }
             }
@@ -84,12 +101,12 @@ fn main() {
                             }
                             "Extremely Large Club" => {
                                 player.equip("Extremely Large Club", 15);
-                                println!("You pick up an Extremely Large Club. Attack is now 15");
+                                println!("You pick up an Extremely Large Club. Attack is now 15.");
                             }
                             // Anything else (Stone Key) goes in inventory
                             _ => {
                                 player.add_item(&item);
-                                println!("You take the {item}");
+                                println!("You take the {item}.");
                             }
                         }
                     } else {
@@ -104,7 +121,7 @@ fn main() {
                     player.flasks = player.max_flasks;
                     println!("You rest at the Site of Grace. HP and Estus Flasks restored.")
                 } else {
-                    println!("You can only rest at a Site of Grace");
+                    println!("You can only rest at a Site of Grace.");
                 }
             }
         }
