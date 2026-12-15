@@ -11,7 +11,7 @@ fn main() {
     let mut player = Player::new("Tarnished");
     let mut world = world::build_world();
 
-    println!("You wake at a Site of Grace. Somewhere beyond the fog, Margit waits.");
+    println!("You wake at a Site of Grace. Somewhere beyond the fog, Margit awaits.");
     ui::print_help();
 
     // Main game loop: runs until the player wins, dies, or quits
