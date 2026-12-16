@@ -4,7 +4,7 @@ use std::collections::HashMap;
 // Fields are `pub` so other modules can read them (arena lib.rs v1, Fighter)
 pub struct Player {
     pub name: String,
-    pub hp : u32,
+    pub hp: u32,
     pub max_hp: u32,
     pub weapon: String,
     pub attack: u32,
@@ -48,7 +48,7 @@ impl Player {
 
     // .min keeps hp from going over max_hp (arena combat.rs: heal)
     pub fn heal(&mut self, amount: u32) {
-        self.hp = (self.hp +amount).min(self.max_hp);
+        self.hp = (self.hp + amount).min(self.max_hp);
     }
 
     // get returns Option, is_some() is true if the key exists
@@ -57,7 +57,7 @@ impl Player {
         self.inventory.get(item).is_some()
     }
 
-    // entry/or_inset counting, same as count_items in Adventure Backpack
+    // entry/or_insert counting, same as count_items in Adventure Backpack
     pub fn add_item(&mut self, item: &str) {
         let count = self.inventory.entry(String::from(item)).or_insert(0);
         *count += 1;

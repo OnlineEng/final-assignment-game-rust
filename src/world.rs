@@ -44,14 +44,14 @@ pub struct Room {
 impl Room {
     // Starts empty, build_world fills in exits, items, and enemies
     pub fn new(name: &str, description: &str) -> Self {
-         Room {
-             name: String::from(name),
-             description: String::from(description),
-             exits: HashMap::new(),
-             item: None,
-             enemy: None,
-             locked_by: None,
-         }
+        Room {
+            name: String::from(name),
+            description: String::from(description),
+            exits: HashMap::new(),
+            item: None,
+            enemy: None,
+            locked_by: None,
+        }
     }
 }
 
@@ -73,7 +73,7 @@ pub fn build_world() -> HashMap<String, Room> {
     );
     catacombs.exits.insert(String::from("south"), String::from("Site of Grace"));
     catacombs.item = Some(String::from("Estus Flask"));
-    catacombs.enemy = Some(Enemy::new("Catacombs Sorcerer", 20, 5)); // Temp numbers
+    catacombs.enemy = Some(Enemy::new("Catacombs Sorcerer", 30, 7));
 
     let mut ruins = Room::new(
         "Ruins",
@@ -81,7 +81,7 @@ pub fn build_world() -> HashMap<String, Room> {
     );
     ruins.exits.insert(String::from("east"), String::from("Site of Grace"));
     ruins.item = Some(String::from("Extremely Large Club"));
-    ruins.enemy = Some(Enemy::new("Banished Knight", 35, 7)); // Temp numbers
+    ruins.enemy = Some(Enemy::new("Banished Knight", 50, 10));
 
     let mut archive = Room::new(
         "Archive",
@@ -95,7 +95,7 @@ pub fn build_world() -> HashMap<String, Room> {
         "A wall of grey fog clears. Margit, the Fell Omen, raises his wicked cane.",
     );
     arena.exits.insert(String::from("north"), String::from("Site of Grace"));
-    arena.enemy = Some(Enemy::new("Margit, the Fell Omen", 80, 10)); // Temp numbers
+    arena.enemy = Some(Enemy::new("Margit, the Fell Omen", 110, 11));
     arena.locked_by = Some(String::from("Stone Key"));
 
     let mut world = HashMap::new();

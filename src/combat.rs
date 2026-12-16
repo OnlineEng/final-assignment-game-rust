@@ -113,7 +113,6 @@ pub fn fight(player: &mut Player, enemy: &mut Enemy) -> bool {
 // RNG so fights are less predictable.
 // Base damage +- SPREAD, never below 1.
 fn rng(base: u32) -> u32 {
-    // Asked help for handling rng
     let low = if base > SPREAD { base - SPREAD } else { 1 };
     rand::random_range(low..=base + SPREAD)
 }

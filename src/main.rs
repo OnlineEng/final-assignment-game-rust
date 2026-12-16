@@ -29,7 +29,7 @@ fn main() {
             }
             Command::Help => ui::print_help(),
             Command::Quit => {
-                println!("Farewell tarnished.");
+                println!("Farewell, {}.", player.name);
                 break;
             }
             // Also catches empty input and "go" with no direction
@@ -119,7 +119,7 @@ fn main() {
                 if player.location == "Site of Grace" {
                     player.hp = player.max_hp;
                     player.flasks = player.max_flasks;
-                    println!("You rest at the Site of Grace. HP and Estus Flasks restored.")
+                    println!("You rest at the Site of Grace. HP and Estus Flasks restored.");
                 } else {
                     println!("You can only rest at a Site of Grace.");
                 }
