@@ -32,11 +32,11 @@ You win by defeating Margit and lose if your HP reaches 0.
 
 | File | Contents |
 |---|---|
-| `main.rs` | Game loop: prints the status, reads a command and handles it |
-| `player.rs` | `Player` struct and methods (`new`, `take_damage`, `heal`, `has_item`, `equip`, ...) |
-| `world.rs` | `Room` and `Enemy` structs, `build_world()` returning a `HashMap<String, Room>` |
-| `combat.rs` | `fight()`: the attack/parry/Estus loop, heavy attacks, damage variance |
-| `ui.rs` | Input, the `Command` enum and `parse_command()`, status and help output |
+| `src/main.rs` | Game loop: prints the status, reads a command and handles it |
+| `src/player.rs` | `Player` struct and methods (`new`, `take_damage`, `heal`, `has_item`, `equip`, ...) |
+| `src/world.rs` | `Room` and `Enemy` structs, `build_world()` returning a `HashMap<String, Room>` |
+| `src/combat.rs` | `fight()`: the attack/parry/Estus loop, heavy attacks, damage variance |
+| `src/ui.rs` | Input, the `Command` enum and `parse_command()`, status and help output |
 
 **Course requirements:**
 - **Modules:** four modules in separate files.
@@ -60,9 +60,9 @@ I used Claude as a tutor and guiding programmer throughout.
 - **Code:**
     - I typed everything out myself.
     - Most of this project reused patterns from earlier assignments, so I used AI to point me to the relevant earlier tasks and course files.
-    - I wrote `main.rs` from an outline AI gave, with help on the `Go` command and the borrowing around `get_mut`.
-    - I wrote the first version of `combat.rs`. AI helped add heavy attacks and the rng function, and reviewed my fixes.
-    - Used AI to hint with control flow, particularly in `combat.rs`.
+    - I wrote `src/main.rs` from an outline AI gave, with help on the `Go` command and the borrowing around `get_mut`.
+    - I wrote the first version of `src/combat.rs`. AI helped add heavy attacks and the rng function, and reviewed my fixes.
+    - Used AI to hint with control flow, particularly in `src/combat.rs`.
     - Used AI to simulate combat rules over thousands of runs to compare win rates for different stats and strategies. This I used to tune the balance before testing it myself.
     - Used AI to help format the README.
 - **What I learned:**
